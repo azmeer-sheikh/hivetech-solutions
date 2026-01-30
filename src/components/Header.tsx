@@ -64,27 +64,27 @@ export function Header() {
     >
       {/* Top Contact Bar */}
       <div className="bg-[#1A1A1A] border-b border-[#FFD700]/30">
-          <div className="container mx-auto px-3 py-1">
-            <div className="flex items-center justify-between text-[0.65rem]">
-              <div className="flex items-center gap-3">
+        <div className="container mx-auto px-4 py-1.5">
+          <div className="flex items-center justify-between text-xs">
+            <div className="flex items-center gap-4">
               <a 
                 href="tel:+1234567890" 
-                  className="flex items-center gap-1 text-[#D3D3D3] hover:text-[#FFD700] transition-colors"
+                className="flex items-center gap-1.5 text-[#D3D3D3] hover:text-[#FFD700] transition-colors"
               >
-                  <Phone className="w-2.5 h-2.5" />
+                <Phone className="w-3 h-3" />
                 <span className="hidden sm:inline">+1 (817) 886-6699</span>
               </a>
               <a 
                 href="mailto:info@hivetechsolutions.com" 
-                  className="flex items-center gap-1 text-[#D3D3D3] hover:text-[#FFD700] transition-colors"
+                className="flex items-center gap-1.5 text-[#D3D3D3] hover:text-[#FFD700] transition-colors"
               >
-                  <Mail className="w-2.5 h-2.5" />
+                <Mail className="w-3 h-3" />
                 <span className="hidden sm:inline">info@hivetechsolutions.com</span>
               </a>
             </div>
             <Link
               to="/demo"
-                className="px-3 py-1 bg-gradient-to-r from-[#FFD700] to-[#FFC000] text-[#1A1A1A] rounded-md hover:shadow-lg glow-yellow transition-all duration-300 font-semibold text-[0.65rem]"
+              className="px-4 py-1.5 bg-gradient-to-r from-[#FFD700] to-[#FFC000] text-[#1A1A1A] rounded-md hover:shadow-lg transition-all duration-300 font-semibold text-xs"
             >
               Free Consultation
             </Link>
@@ -94,18 +94,18 @@ export function Header() {
 
       {/* Main Navigation */}
       <div className={`transition-all duration-300 ${
-        isScrolled ? 'bg-white/95 backdrop-blur-lg shadow-lg' : 'bg-white'
+        isScrolled ? 'bg-white border-b border-[#E0E0E0]' : 'bg-white'
       }`}>
-          <nav className="container mx-auto px-3 py-2">
+        <nav className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
             {/* Logo */}
             <Link to="/" className="flex items-center" aria-label="hive tech solutions home">
-            <LogoImage className="h-7" />
+              <LogoImage className="h-9" />
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-6">
-              <div className="flex items-center gap-5">
+            <div className="hidden lg:flex items-center gap-8">
+              <div className="flex items-center gap-6">
                 {navItems.map((item) => (
                   <div
                     key={item.label}
@@ -115,10 +115,10 @@ export function Header() {
                   >
                     <Link
                       to={item.path}
-                      className="flex items-center gap-1 text-[#4A4A4A] hover:text-[#FFD700] transition-colors duration-200 relative group font-medium text-[0.7rem]"
+                      className="flex items-center gap-1 text-[#4A4A4A] hover:text-[#FFD700] transition-colors duration-200 relative group font-medium text-sm"
                     >
                       {item.label}
-                      {item.hasMegaMenu && <ChevronDown className="w-3 h-3" />}
+                      {item.hasMegaMenu && <ChevronDown className="w-4 h-4" />}
                       <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#FFD700] group-hover:w-full transition-all duration-300" />
                     </Link>
                     {item.hasMegaMenu && activeMegaMenu === item.label && <MegaMenu />}
@@ -129,7 +129,7 @@ export function Header() {
               {/* Get Price Button */}
               <Link
                 to="/pricing"
-                 className="px-4 py-1.5 bg-gradient-to-r from-[#FFD700] to-[#FFC000] text-[#1A1A1A] rounded-lg hover:shadow-lg transition-all duration-300 font-semibold text-[0.7rem] ring-2 ring-[#FFD700] ring-offset-1"
+                className="px-5 py-2 bg-gradient-to-r from-[#FFD700] to-[#FFC000] text-[#1A1A1A] rounded-lg hover:shadow-lg transition-all duration-300 font-semibold text-sm ring-2 ring-[#FFD700] ring-offset-1"
               >
                 Get Price
               </Link>
@@ -138,11 +138,11 @@ export function Header() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden text-[#1A1A1A] p-1.5"
+              className="lg:hidden text-[#1A1A1A] p-2"
               aria-label="Toggle mobile menu"
               aria-expanded={isMobileMenuOpen}
             >
-                {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </nav>
@@ -173,18 +173,18 @@ export function Header() {
               style={{ position: 'fixed', top: 0, right: 0, bottom: 0, height: '100vh', height: '100dvh' }}
             >
               {/* Close Button */}
-              <div className="sticky top-0 bg-white border-b border-[#E0E0E0] p-3 flex items-center justify-between z-10">
-                <span className="font-semibold text-[#1A1A1A] text-sm">Menu</span>
+              <div className="sticky top-0 bg-white border-b border-[#E0E0E0] p-4 flex items-center justify-between z-10">
+                <span className="font-semibold text-[#1A1A1A]">Menu</span>
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="p-1.5 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
                   aria-label="Close menu"
                 >
-                  <X className="w-5 h-5 text-[#1A1A1A]" />
+                  <X className="w-6 h-6 text-[#1A1A1A]" />
                 </button>
               </div>
 
-              <div className="p-3 space-y-3">
+              <div className="p-4 space-y-4">
                 {navItems.map((item, index) => (
                   <motion.div
                     key={item.label}
@@ -194,38 +194,38 @@ export function Header() {
                   >
                     {item.hasMegaMenu ? (
                       <div>
-                        <div className="text-sm text-[#1A1A1A] font-semibold py-1.5 border-b border-[#E0E0E0] mb-1.5">
+                        <div className="text-base text-[#1A1A1A] font-semibold py-2 border-b border-[#E0E0E0] mb-2">
                           {item.label}
                         </div>
                         {/* Mobile Mega Menu Content */}
-                        <div className="pl-2 space-y-1.5">
+                        <div className="pl-3 space-y-2">
                           <Link
                             to="/service/local-seo"
-                            className="block text-xs text-[#4A4A4A] hover:text-[#FFD700] transition-colors py-0.5"
+                            className="block text-sm text-[#4A4A4A] hover:text-[#FFD700] transition-colors py-1"
                           >
                             Local SEO
                           </Link>
                           <Link
                             to="/service/technical-seo"
-                            className="block text-xs text-[#4A4A4A] hover:text-[#FFD700] transition-colors py-0.5"
+                            className="block text-sm text-[#4A4A4A] hover:text-[#FFD700] transition-colors py-1"
                           >
                             Technical SEO
                           </Link>
                           <Link
                             to="/service/webapps"
-                            className="block text-xs text-[#4A4A4A] hover:text-[#FFD700] transition-colors py-0.5"
+                            className="block text-sm text-[#4A4A4A] hover:text-[#FFD700] transition-colors py-1"
                           >
                             Web Applications
                           </Link>
                           <Link
                             to="/service/automations"
-                            className="block text-xs text-[#4A4A4A] hover:text-[#FFD700] transition-colors py-0.5"
+                            className="block text-sm text-[#4A4A4A] hover:text-[#FFD700] transition-colors py-1"
                           >
                             Workflow Automation
                           </Link>
                           <Link
                             to="/service/cro"
-                            className="block text-xs text-[#4A4A4A] hover:text-[#FFD700] transition-colors py-0.5"
+                            className="block text-sm text-[#4A4A4A] hover:text-[#FFD700] transition-colors py-1"
                           >
                             Conversion Optimization
                           </Link>
@@ -234,23 +234,23 @@ export function Header() {
                     ) : (
                       <Link
                         to={item.path}
-                        className="block text-sm text-[#1A1A1A] hover:text-[#FFD700] transition-colors duration-200 py-1.5 font-medium"
+                        className="block text-base text-[#1A1A1A] hover:text-[#FFD700] transition-colors duration-200 py-2 font-medium"
                       >
                         {item.label}
                       </Link>
                     )}
                   </motion.div>
                 ))}
-                <div className="pt-3 space-y-1.5 border-t border-[#E0E0E0]">
+                <div className="pt-4 space-y-2 border-t border-[#E0E0E0]">
                   <Link
                     to="/pricing"
-                    className="flex items-center justify-center gap-2 px-3 py-2 bg-gradient-to-r from-[#FFD700] to-[#FFC000] text-[#1A1A1A] rounded-lg hover:shadow-lg transition-all duration-200 font-semibold text-xs ring-2 ring-[#FFD700] ring-offset-1"
+                    className="flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#FFD700] to-[#FFC000] text-[#1A1A1A] rounded-lg hover:shadow-lg transition-all duration-200 font-semibold text-sm ring-2 ring-[#FFD700] ring-offset-1"
                   >
                     Get Price
                   </Link>
                   <Link
                     to="/demo"
-                    className="flex items-center justify-center gap-2 px-3 py-2 bg-white border-2 border-[#FFD700] text-[#1A1A1A] rounded-lg hover:bg-[#FFD700]/10 transition-all duration-200 font-semibold text-xs"
+                    className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white border-2 border-[#FFD700] text-[#1A1A1A] rounded-lg hover:bg-[#FFD700]/10 transition-all duration-200 font-semibold text-sm"
                   >
                     Free Consultation
                   </Link>
